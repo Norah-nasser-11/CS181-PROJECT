@@ -208,7 +208,7 @@ void save_records()
 // تالا النصار
 void load_records()
 {
-  ifstream in("students.dat", ios::binary);
+    ifstream in("students.dat", ios::binary);
     if (!in.is_open())
         return;
 
