@@ -211,6 +211,25 @@ void load_records()
   ifstream in("students.dat", ios::binary);
     if (!in.is_open())
         return; 
+  int count;
+    in.read(reinterpret_cast<char *>(&count), sizeof(count));
+    if (!in || count < 0 || count > MAX_STUDENTS)
+    {
+        cout << "Warning: students.dat is corrupted. Ignoring its content.\n";
+        in.close();
+        return;
+    }
+
+    in.read(reinterpret_cast<char *>(students), sizeof(Student) * count);
+    if (!in)
+    {
+        cout << "Warning: students.dat is incomplete. Ignoring its content.\n";
+        in.close();
+        return;
+    }
+    student_count = count;
+    in.close();
+}
 
 }
 
