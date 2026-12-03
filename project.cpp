@@ -201,15 +201,8 @@ void delete_record()
 }
 
 // شادن المقوشي
-void save_records() {
-    ofstream outfile("students.dat", ios::binary);
-    if (!outfile) {
-        cout << "Error: Could not save data!" << endl;
-        return;
-    }
-    outfile.write((char*)&student_count, sizeof(int));
-    outfile.write((char*)students, sizeof(Student) * student_count);
-    outfile.close();
+void save_records()
+{
 }
 
 // تالا النصار
@@ -236,7 +229,5 @@ void load_records()
     }
     student_count = count;
     in.close();
-}
-
 }
 
