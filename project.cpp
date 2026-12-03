@@ -162,6 +162,18 @@ void main_menu()
 // رغد العثمان
 void gpa(float *gpa, char *grade, float marks[], int num_subjects)
 {
+    float total = 0;
+    for (int i = 0; i < num_subjects; i++)
+        total += marks[i];
+
+    float percentage = total / (num_subjects * 100.0);
+    *gpa = percentage * MAX_GPA;
+
+    if (*gpa >= 0.9 * MAX_GPA)      *grade = 'A';
+    else if (*gpa >= 0.8 * MAX_GPA) *grade = 'B';
+    else if (*gpa >= 0.7 * MAX_GPA) *grade = 'C';
+    else if (*gpa >= 0.6 * MAX_GPA) *grade = 'D';
+    else                            *grade = 'F';
 }
 
 // نوره العريني
