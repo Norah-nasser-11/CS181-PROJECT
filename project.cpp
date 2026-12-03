@@ -210,8 +210,9 @@ void load_records()
 {
   ifstream in("students.dat", ios::binary);
     if (!in.is_open())
-        return; 
-  int count;
+        return;
+
+    int count;
     in.read(reinterpret_cast<char *>(&count), sizeof(count));
     if (!in || count < 0 || count > MAX_STUDENTS)
     {
@@ -227,6 +228,7 @@ void load_records()
         in.close();
         return;
     }
+
     student_count = count;
     in.close();
 }
