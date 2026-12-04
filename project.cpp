@@ -265,9 +265,29 @@ void delete_record()
     PAUSE;
 }
 
-// شادن المقوشي
+ // شادن المقوشي
 void save_records()
 {
+    ofstream out("students.dat", ios::binary);
+
+    if (!out.is_open())
+    {
+        cout << "Error: Unable to open students.dat.\n";
+        return;
+    }
+
+    out.write(reinterpret_cast<char *>(&student_count), 
+              sizeof(student_count));
+
+    out.write(reinterpret_cast<char *>(students), 
+              sizeof(Student) * student_count);
+
+    if (!out)
+    {
+        cout << "Error: Failed to save student records.\n";
+    }
+
+    out.close();
 }
 
 // تالا النصار
