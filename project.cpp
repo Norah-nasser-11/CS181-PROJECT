@@ -185,6 +185,17 @@ void create_record()
 // ريف العنزي
 void display_record()
 {
+    if (student_count == 0)
+        cout << "No student records found.\n";
+    else
+    {
+        cout << "All student records:\n";
+        for (int i = 0; i < student_count; i++)
+        {
+            cout << "ID: " << students[i].id << " | Name: " << students[i].name
+                 << " | GPA: " << students[i].gpa << " | Grade: " << students[i].grade << '\n';
+        }
+    }
     PAUSE;
 }
 
