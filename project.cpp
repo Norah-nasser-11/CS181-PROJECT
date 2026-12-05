@@ -179,9 +179,62 @@ void gpa(float *gpa, char *grade, float marks[], int num_subjects)
 // نوره العريني
 void create_record()
 {
+    if (student_count >= MAX_STUDENTS)
+    {
+        cout << "Maximum student limit reached.";
+        PAUSE;
+        return;
+    }
+
+    int new_id;
+    while (true)
+    {
+        cout << "Enter student ID: ";
+        cin >> new_id;
+
+        bool exists = false;
+        for (int i = 0; i < student_count; i++)
+        {
+            if (students[i].id == new_id)
+            {
+                exists = true;
+                break;
+            }
+        }
+
+        if (!exists)
+            break;
+
+        cout << "ID already exists. Enter a unique ID.\n";
+    }
+
+    students[student_count].id = new_id;
+
+    cin.ignore();
+    cout << "Enter student name: ";
+    cin.getline(students[student_count].name, MAX_NAME_LENGTH);
+
+    for (int i = 0; i < NUM_SUBJECTS; i++)
+    {
+        float mark;
+        cout << "Enter mark for subject " << i + 1 << " (0-100): ";
+        cin >> mark;
+
+        while (mark < 0 || mark > 100)
+        {
+            cout << "Invalid mark. Enter a value between 0 and 100: ";
+            cin >> mark;
+        }
+
+        students[student_count].marks[i] = mark;
+    }
+
+    gpa(&students[student_count].gpa, &students[student_count].grade, students[student_count].marks, NUM_SUBJECTS);
+
+    student_count++;
+    cout << "Student record created successfully.\n";
     PAUSE;
 }
-
 // ريف العنزي
 void display_record()
 {
@@ -238,7 +291,7 @@ void display_specific()
 void delete_record()
 {
 
-    */
+    
     int id;
 
     cout << "Enter student ID to delete: ";
@@ -271,8 +324,6 @@ void delete_record()
     }
 
     cout << "Student ID not found.\n";
-    PAUSE;
-}
     PAUSE;
 }
 
